@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172a3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Snowboard Mobility">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Snowboard Mobility</title>
+<style>
+:root{--ink:#172a3a;--muted:#61717d;--paper:#f5f7f7;--card:#fff;--line:#e1e7e9;--blue:#286b83;--mint:#dcefe9;--orange:#e3a45c;--shadow:0 12px 35px #102c3b12}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+button{font:inherit;cursor:pointer}.wrap{max-width:760px;margin:auto;padding:0 16px 30px}
+header{background:linear-gradient(135deg,#142a3a,#28546a);color:#fff;padding:calc(23px + env(safe-area-inset-top)) 20px 24px;border-radius:0 0 26px 26px;margin:0 -16px 18px}
+.kicker{font-size:10px;letter-spacing:2px;text-transform:uppercase;opacity:.7;font-weight:800}
+h1{font-size:28px;line-height:1.08;margin:8px 0}.lead{font-size:13px;line-height:1.5;opacity:.8;max-width:450px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:10px}.snowmark{font-size:28px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;background:#e8edef;padding:5px;border-radius:15px;margin:18px 0 15px}
+.tab{border:0;border-radius:11px;background:transparent;padding:11px 5px;color:#687984;font-size:12px;font-weight:800}
+.tab.active{background:#fff;color:var(--ink);box-shadow:0 2px 8px #102c3b12}
+.overview{display:flex;justify-content:space-between;align-items:center;margin:10px 2px 12px}.over-title{font-weight:850;font-size:18px}.over-sub{font-size:11px;color:var(--muted);margin-top:3px}
+.pill{border-radius:30px;background:var(--mint);color:#235b54;padding:7px 10px;font-size:11px;font-weight:800;white-space:nowrap}
+.progress{height:5px;border-radius:8px;background:#e3e9eb;overflow:hidden;margin:0 0 14px}.progress>span{height:100%;display:block;background:var(--blue);width:0;transition:width .25s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+.visual{background:#e8e7e2;position:relative;min-height:220px;display:flex;align-items:center;justify-content:center}
+.visual img{display:block;width:100%;max-height:330px;object-fit:cover}
+.visual .placeholder{width:100%;min-height:220px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 42%,#fff 0%,#edf1ef 65%,#e1e7e5 100%);padding:12px}
+.anatomy-scene{position:relative;width:100%;min-height:220px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#fff 0%,#e9efed 68%,#dfe7e5 100%)}
+.anatomy-scene svg{width:min(88%,360px);height:190px;overflow:visible;position:relative;z-index:1;filter:drop-shadow(0 8px 9px #243f4a20)}
+.scene-glow{position:absolute;width:150px;height:150px;border-radius:50%;background:#f0a36c35;filter:blur(28px);animation:glowPulse 2.8s ease-in-out infinite}
+.anatomy-body{transform-origin:160px 90px;animation:bodyFlow 3.2s ease-in-out infinite}
+.arm-left,.arm-right{transform-box:fill-box;transform-origin:50% 0%;animation:armFlow 2.6s ease-in-out infinite alternate}
+.leg-left{animation:legFlow 3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0%}
+.leg-right{animation:legFlow 3s ease-in-out infinite alternate-reverse;transform-box:fill-box;transform-origin:50% 0%}
+.muscle-highlight{animation:musclePulse 1.8s ease-in-out infinite}
+.scene-caption{position:absolute;bottom:12px;left:12px;right:12px;text-align:center;font-size:10px;font-weight:850;letter-spacing:.2px;color:#36505a;background:#ffffffc9;border:1px solid #ffffff;border-radius:20px;padding:7px 10px;z-index:2}
+@keyframes glowPulse{50%{transform:scale(1.18);opacity:.55}}
+@keyframes bodyFlow{0%,100%{transform:rotate(-2deg) translateY(1px)}50%{transform:rotate(2deg) translateY(-3px)}}
+@keyframes armFlow{from{transform:rotate(-13deg)}to{transform:rotate(13deg)}}
+@keyframes legFlow{from{transform:rotate(-5deg)}to{transform:rotate(7deg)}}
+@keyframes musclePulse{0%,100%{opacity:.55}50%{opacity:1;filter:url(#softGlow)}}
+.visual-label{position:absolute;top:12px;left:12px;background:#172a3add;color:#fff;border-radius:20px;padding:7px 10px;font-size:10px;font-weight:800;letter-spacing:.4px}
+.visual-foot{position:absolute;right:12px;bottom:12px;background:#ffffffed;color:#203644;border-radius:18px;padding:6px 9px;font-size:10px;font-weight:800}
+.content{padding:18px}.step{color:var(--blue);font-size:10px;letter-spacing:1.3px;font-weight:900;text-transform:uppercase}
+h2{font-size:23px;line-height:1.15;margin:7px 0}.desc{font-size:13px;color:var(--muted);line-height:1.5;margin:0 0 14px}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}.tag{background:#f0f4f5;border:1px solid #e5ebed;border-radius:30px;padding:7px 10px;font-size:11px;font-weight:800}
+.section-title{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;font-weight:900;margin:14px 0 8px}
+ol{margin:0;padding-left:20px;font-size:13px;line-height:1.55}li{padding:0 0 6px 2px}
+.muscles{display:flex;align-items:center;gap:10px;background:#f8f5f1;border:1px solid #eee7df;border-radius:13px;padding:10px;margin-top:14px}
+.muscle-icon{width:42px;height:42px;flex:none;border-radius:12px;background:#f3e3d9;display:grid;place-items:center;font-size:22px}
+.muscles b{font-size:11px;display:block}.muscles span{font-size:11px;color:var(--muted);line-height:1.35}
+.tip{margin-top:12px;padding:11px 12px;background:#f0f6f6;border-left:3px solid var(--blue);border-radius:8px;font-size:11px;line-height:1.5;color:#405663}
+.controls{display:flex;gap:9px;margin-top:14px}.btn{flex:1;border:1px solid var(--line);border-radius:13px;background:#fff;padding:13px 10px;font-size:12px;font-weight:850;color:var(--ink)}.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}.btn:disabled{opacity:.35}
+.dots{display:flex;gap:5px;margin:13px 2px 0}.dots button{flex:1;height:5px;padding:0;border:0;border-radius:9px;background:#dce3e6}.dots button.done{background:#8caeb5}.dots button.current{background:var(--blue)}
+.complete{display:none;margin-top:13px;background:#e6f2ed;border-radius:14px;padding:15px;text-align:center}.complete b{display:block;margin-bottom:5px}.complete p{font-size:12px;color:#4b6861;margin:0 0 10px}
+.extras{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:17px;padding:15px}.extras h3{font-size:14px;margin:0 0 8px}.extras p{font-size:12px;line-height:1.5;color:var(--muted);margin:0}
+.install{margin-top:15px;background:#e8f0f2;border-radius:15px;padding:14px}.install b{font-size:12px}.install p{font-size:11px;line-height:1.5;color:#526773;margin:5px 0 0}
+footer{font-size:10px;line-height:1.5;color:#77858d;padding:16px 3px}
+@media(min-width:620px){.visual{min-height:300px}.visual img{max-height:410px}.content{padding:23px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="topline"><div><div class="kicker">Deine tägliche Bewegungsroutine</div><h1>Snowboard<br>Mobility</h1></div><div class="snowmark">🏔️</div></div>
+ <div class="lead">Mehr Beweglichkeit und Stabilität – mit besonderem Fokus auf Brustwirbelsäule, Schulterblätter und Nacken.</div>
+</header>
+<div class="tabs" role="tablist">
+ <button class="tab active" data-mode="morning">☀ Morgen</button>
+ <button class="tab" data-mode="evening">☾ Abend</button>
+ <button class="tab" data-mode="strength">◎ Alltag</button>
+</div>
+<div class="overview"><div><div class="over-title" id="routineTitle">Warm-up vor dem Snowboarden</div><div class="over-sub" id="routineSub">Aktivieren · mobilisieren · stabilisieren</div></div><span class="pill" id="duration">10–12 Min.</span></div>
+<div class="progress"><span id="bar"></span></div>
+<div class="card">
+ <div class="visual" id="visual">
+  <div class="placeholder" id="placeholder">
+   <div class="anatomy-scene" id="anatomyScene" aria-label="Animierte anatomische Übungsillustration">
+    <div class="scene-glow"></div>
+    <svg viewBox="0 0 320 190" role="img" aria-label="Anatomische Bewegungsillustration">
+     <defs>
+      <linearGradient id="bodyGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f2c6a5"/><stop offset=".48" stop-color="#c98f70"/><stop offset="1" stop-color="#8b5d4c"/></linearGradient>
+      <linearGradient id="muscleGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb36b"/><stop offset="1" stop-color="#e45b43"/></linearGradient>
+      <filter id="softGlow"><feGaussianBlur stdDeviation="5"/></filter>
+     </defs>
+     <ellipse cx="160" cy="169" rx="104" ry="8" fill="#aab8b8" opacity=".35"/>
+     <g class="anatomy-body">
+      <circle cx="160" cy="34" r="17" fill="url(#bodyGrad)"/>
+      <path d="M145 55 Q160 48 175 55 L184 103 Q160 117 136 103Z" fill="url(#bodyGrad)"/>
+      <path d="M141 61 Q122 70 113 103" stroke="url(#bodyGrad)" stroke-width="14" stroke-linecap="round" fill="none" class="arm-left"/>
+      <path d="M179 61 Q198 70 207 103" stroke="url(#bodyGrad)" stroke-width="14" stroke-linecap="round" fill="none" class="arm-right"/>
+      <path d="M145 101 Q139 126 127 157" stroke="url(#bodyGrad)" stroke-width="17" stroke-linecap="round" fill="none" class="leg-left"/>
+      <path d="M175 101 Q181 126 193 157" stroke="url(#bodyGrad)" stroke-width="17" stroke-linecap="round" fill="none" class="leg-right"/>
+      <path d="M147 66 Q160 57 173 66 L170 91 Q160 99 150 91Z" fill="url(#muscleGrad)" opacity=".9" class="muscle-highlight"/>
+     </g>
+     <path d="M35 166H285" stroke="#a6b0b1" stroke-width="2" stroke-dasharray="5 6"/>
+    </svg>
+    <div class="scene-caption" id="sceneCaption">Muskel-Fokus · Bewegung ruhig ausführen</div>
+   </div>
+  </div>
+  <span class="visual-label" id="visualLabel">BEWEGUNGSABLAUF</span><span class="visual-foot" id="visualFoot">Langsam & kontrolliert</span>
+ </div>
+ <div class="content">
+  <div class="step" id="step">ÜBUNG 1 VON 8</div>
+  <h2 id="name">Marschieren & Armschwung</h2>
+  <p class="desc" id="desc">Den Kreislauf aktivieren und den Körper aufwärmen.</p>
+  <div class="tags"><span class="tag" id="dose">2 Minuten</span><span class="tag" id="area">Ganzkörper</span></div>
+  <div class="section-title">So führst du es aus</div>
+  <ol id="instructions"></ol>
+  <div class="muscles"><div class="muscle-icon">✦</div><div><b>Fokus dieser Übung</b><span id="muscles">Körpertemperatur und Kreislauf langsam steigern.</span></div></div>
+  <div class="tip" id="tip"></div>
+ </div>
+</div>
+<div class="dots" id="dots"></div>
+<div class="controls"><button class="btn" id="prev" disabled>← Zurück</button><button class="btn primary" id="next">Weiter →</button></div>
+<div class="complete" id="complete"><b>Einheit abgeschlossen ✓</b><p>Gut gemacht. Deine Einheit wurde auf diesem Gerät gespeichert.</p><button class="btn" id="restart">Nochmal ansehen</button></div>
+<div class="extras"><h3>Dein Schwerpunkt</h3><p>Die Routine setzt bewusst mehr Zeit auf Brustwirbelsäulen-Beweglichkeit und Schulterblattkontrolle. Der untere Rücken wird über Rumpf- und Gesässkraft mittrainiert, ohne ihn unnötig zu belasten.</p></div>
+<div class="install"><b>📲 Zum iPhone-Home-Bildschirm</b><p>Nach dem Veröffentlichen unter einer HTTPS-Adresse: in Safari öffnen → Teilen → „Zum Home-Bildschirm“ → „Als Web-App öffnen“ aktivieren → Hinzufügen.</p></div>
+<footer>Die 3D-Übungssequenzen sind illustrative Bewegungshilfen, keine individuelle medizinische Anleitung. Bewegungen nur angenehm und kontrolliert ausführen. Bei stechendem Schmerz, Taubheit, Schwindel oder ausstrahlenden Beschwerden abbrechen. Nach Stürzen mit starken Schmerzen medizinisch abklären lassen.</footer>
+</div>
+<script>
+const data={
+morning:{title:"Warm-up vor dem Snowboarden",sub:"Aktivieren · mobilisieren · stabilisieren",duration:"10–12 Min.",items:[
+["Marschieren & Armschwung","Kreislauf aktivieren und den Körper aufwärmen.","2 Minuten","Ganzkörper","Temperatur und Kreislauf sanft steigern.",["Aufrecht stehen und locker auf der Stelle gehen.","Arme gegengleich mitschwingen lassen.","Nach und nach etwas dynamischer werden."],"Du solltest wärmer werden, aber noch nicht ausser Atem sein.","generic"],
+["Cat-Cow – Kuh & Katze","Die Wirbelsäule sanft durchbewegen.","8 Wiederholungen","Wirbelsäule","Wirbelsäulenbeweglichkeit.",["Im Vierfüsslerstand Hände unter den Schultern platzieren.","Beim Ausatmen den Rücken sanft runden.","Beim Einatmen in eine angenehme neutrale Position zurückkehren."],"Nicht ins starke Hohlkreuz fallen. Ohne Schwung bewegen.","generic"],
+["Open Book","Brustkorb und Brustwirbelsäule kontrolliert rotieren.","6 je Seite","Brustwirbelsäule","Rotation im mittleren Rücken; Brustkorb-Beweglichkeit.",["Seitlich hinlegen, Knie bequem anwinkeln und übereinander halten.","Beide Arme nach vorne ausstrecken.","Den oberen Arm langsam nach hinten öffnen; dem Arm mit dem Blick folgen.","Kontrolliert zurückführen und Seite wechseln."],"Die Knie bleiben möglichst übereinander. Nicht mit Gewalt weiterdrehen.","open"],
+["Chin Tucks","Die tiefe Nackenmuskulatur kontrolliert aktivieren.","8 Wiederholungen","Nacken","Sanfte Kontrolle der tiefen Halsbeuger.",["Aufrecht stehen und geradeaus schauen.","Das Kinn waagrecht nach hinten schieben – ein sanftes Doppelkinn bilden.","Zwei Sekunden halten und lösen."],"Kopf nicht nach unten beugen und nicht mit den Händen nachhelfen.","generic"],
+["Wall Slides","Schulterblattkontrolle und Schulterbeweglichkeit vorbereiten.","8 Wiederholungen","Schulterblätter","Kontrollierte Aufwärtsrotation der Schulterblätter.",["Mit dem Rücken an eine Wand stellen; Rippen locker halten.","Arme in einer bequemen U-Position anheben.","Arme langsam nach oben gleiten lassen und wieder senken."],"Nur so weit bewegen, wie es ohne Schulterhochziehen möglich ist.","generic"],
+["Hip Hinge","Hüftbewegung und Rumpfspannung vorbereiten.","10 Wiederholungen","Hüfte & Rücken","Hüftstreckung und Rumpfkontrolle.",["Füsse hüftbreit aufstellen, Knie leicht beugen.","Gesäss nach hinten schieben und Oberkörper aus der Hüfte neigen.","Kontrolliert wieder aufrichten."],"Rücken neutral halten; Bewegung aus der Hüfte.","generic"],
+["Kniebeugen","Beine und Gesäss für die Belastung aktivieren.","10 Wiederholungen","Beine & Gesäss","Beinkraft für die Snowboardposition.",["Füsse etwa schulterbreit aufstellen.","Hüfte nach hinten und unten bewegen.","Kontrolliert wieder aufstehen."],"Nur so tief, wie du stabil und angenehm bleibst.","generic"],
+["Einbeinstand","Gleichgewicht und Hüftstabilität aktivieren.","20 Sek. je Seite","Balance","Fuss- und Hüftstabilität.",["Aufrecht neben einer Wand stehen.","Ein Bein leicht anheben und stabil bleiben.","Seite wechseln; bei Bedarf abstützen."],"Auf rutschfestem Boden durchführen.","generic"]
+]},
+evening:{title:"Regeneration nach dem Snowboarden",sub:"Runterfahren · öffnen · entspannen",duration:"12–15 Min.",items:[
+["Ruhiges Gehen & Atmen","Nach dem Sport langsam herunterfahren.","2 Minuten","Atmung & Kreislauf","Entspannung und ruhiger Atemrhythmus.",["Ein paar Minuten locker gehen.","Ruhig einatmen und etwas länger ausatmen.","Schultern und Kiefer bewusst entspannen."],"Nicht direkt aus hoher Belastung in intensive Dehnpositionen gehen.","generic"],
+["Cat-Cow – Kuh & Katze","Den Rücken sanft durchbewegen.","8 Wiederholungen","Wirbelsäule","Sanfte Mobilität der Wirbelsäule.",["In den Vierfüsslerstand kommen.","Beim Ausatmen den Rücken sanft runden.","Beim Einatmen wieder in eine angenehme neutrale Position kommen."],"Nur im angenehmen Bewegungsbereich bleiben.","generic"],
+["Thread the Needle","Den oberen Rücken und den Bereich zwischen den Schulterblättern mobilisieren.","6 je Seite","Brustwirbelsäule & Schulter","Rotation und Entlastung im oberen Rücken.",["Im Vierfüsslerstand starten.","Einen Arm unter dem anderen hindurchführen und die Schulter sanft Richtung Matte sinken lassen.","Zurück in den Vierfüsslerstand drücken und Seite wechseln."],"Becken möglichst ruhig halten. Nicht auf dem Kopf oder Nacken lasten.","thread"],
+["Open Book","Den Brustkorb sanft öffnen.","6 je Seite","Brustwirbelsäule","Rotation und Brustkorb-Beweglichkeit.",["Seitlich hinlegen, Knie anwinkeln und übereinander halten.","Arme nach vorne ausstrecken.","Oberen Arm langsam nach hinten öffnen und wieder zurückführen."],"Die Bewegung soll angenehm sein, nicht maximal.","open"],
+["Hüftbeuger-Dehnung","Die Vorderseite der Hüfte sanft dehnen.","30 Sek. je Seite","Hüfte","Hüftstreckung nach langem gebeugtem Fahren.",["Halben Kniestand einnehmen.","Becken leicht nach hinten kippen und Gesäss anspannen.","Gewicht minimal nach vorne verlagern."],"Kein Hohlkreuz machen und nicht in den Schmerz drücken.","generic"],
+["Figure Four","Gesäss und äussere Hüfte sanft dehnen.","30 Sek. je Seite","Gesäss & Hüfte","Sanfte Dehnung der äusseren Hüftmuskulatur.",["Auf den Rücken legen und beide Knie beugen.","Einen Knöchel auf den gegenüberliegenden Oberschenkel legen.","Das untere Bein vorsichtig Richtung Oberkörper führen."],"Nicht am Knie ziehen. Bei ausstrahlendem Schmerz beenden.","generic"],
+["Brustöffnung im Türrahmen","Die vordere Schulter- und Brustmuskulatur öffnen.","30 Sek. je Seite","Brust & Schultern","Sanfte Dehnung der Brustmuskulatur.",["Unterarm an einen Türrahmen legen.","Einen kleinen Schritt nach vorne machen.","Oberkörper leicht wegdrehen und ruhig atmen."],"Schulter nicht hochziehen; nur leichte Dehnung suchen.","generic"],
+["Sanfte Nackenrotation","Den Nacken ohne Zug oder Druck durchbewegen.","5 je Seite","Nacken","Sanfte aktive Beweglichkeit.",["Aufrecht sitzen oder stehen; Schultern locker lassen.","Kopf langsam nach rechts drehen, nur so weit angenehm.","Zur Mitte zurück und links wiederholen."],"Keine grossen Kopfkreise und nicht am Kopf ziehen.","generic"]
+]},
+strength:{title:"Alltag: Kraft & Stabilität",sub:"Rumpf · Schulterblätter · Gesäss",duration:"15–20 Min.",items:[
+["Bird Dog","Rumpfkontrolle und Rückenstabilität trainieren.","2 × 6 je Seite","Rumpf & Rücken","Anti-Rotation und diagonale Rumpfkontrolle.",["Im Vierfüsslerstand Rücken neutral halten.","Rechten Arm und linkes Bein langsam ausstrecken.","Kurz halten, kontrolliert zurück und Seite wechseln."],"Becken nicht aufdrehen. Lieber kürzer strecken und stabil bleiben.","generic"],
+["Glute Bridge","Gesäss und hintere Muskelkette kräftigen.","2 × 12","Gesäss","Hüftstreckung und Beckenstabilität.",["Auf den Rücken legen, Füsse hüftbreit aufstellen.","Bauch leicht anspannen und Gesäss anheben.","Oben kurz halten und langsam absenken."],"Nicht aus dem unteren Rücken überstrecken.","generic"],
+["Dead Bug","Rumpfstabilität bei Arm- und Beinbewegung trainieren.","2 × 8 je Seite","Tiefe Bauchmuskulatur","Kontrolle des Rumpfes bei Bewegung.",["Auf den Rücken legen, Arme nach oben und Beine in 90 Grad anheben.","Einen Arm und das gegenüberliegende Bein langsam absenken.","Zur Mitte zurück und Seite wechseln."],"Bewegungsweg verkürzen, wenn der Rücken ins Hohlkreuz geht.","generic"],
+["Seitstütz auf Knien","Seitliche Rumpfmuskulatur und Beckenstabilität trainieren.","2 × 20 Sek. je Seite","Seitlicher Rumpf","Seitliche Stabilität.",["Seitlich auf den Unterarm stützen, Knie angewinkelt.","Becken anheben, bis Schulter, Hüfte und Knie eine Linie bilden.","Ruhig halten und Seite wechseln."],"Schulter weg vom Ohr halten; bei Bedarf kürzer halten.","generic"],
+["Wall Slides","Schulterblattkontrolle und Aufrichtung üben.","2 × 8","Schulterblätter","Kontrollierte Schulterblattbewegung.",["Mit dem Rücken an die Wand stellen.","Arme in einer bequemen U-Position anheben.","Arme kontrolliert nach oben und wieder nach unten gleiten lassen."],"Rippen nicht nach vorne schieben; keine erzwungene Wandberührung.","generic"],
+["Chin Tucks","Die tiefe Nackenmuskulatur kontrolliert trainieren.","2 × 8","Nacken","Sanfte Aktivierung der tiefen Halsbeuger.",["Aufrecht sitzen oder stehen und geradeaus schauen.","Kinn waagrecht nach hinten schieben.","Zwei Sekunden halten und lösen."],"Ohne Pressen und ohne den Kopf nach unten zu neigen.","generic"]
+]}
+};
+let mode="morning",idx=0;
+const $=id=>document.getElementById(id);
+function render(){
+ const r=data[mode],e=r.items[idx],n=r.items.length;
+ $("routineTitle").textContent=r.title;$("routineSub").textContent=r.sub;$("duration").textContent=r.duration;
+ $("step").textContent=`ÜBUNG ${idx+1} VON ${n}`;$("name").textContent=e[0];$("desc").textContent=e[1];
+ $("dose").textContent=e[2];$("area").textContent=e[3];$("muscles").textContent=e[4];$("tip").textContent="Wichtig: "+e[6];
+ $("instructions").replaceChildren(...e[5].map(x=>{let li=document.createElement("li");li.textContent=x;return li}));
+ $("bar").style.width=((idx+1)/n*100)+"%";
+ $("prev").disabled=idx===0;$("next").textContent=idx===n-1?"Einheit abschliessen":"Weiter →";
+ $("complete").style.display="none";$("next").style.display="";
+ $("dots").replaceChildren(...r.items.map((_,i)=>{let b=document.createElement("button");b.className=i===idx?"current":i<idx?"done":"";b.setAttribute("aria-label","Übung "+(i+1));b.onclick=()=>{idx=i;render()};return b}));
+ const visual=$("visual");let old=visual.querySelector("img");if(old)old.remove();
+ const lower=e[0].toLowerCase();
+ const gifKey=e[8]==="open"?"open-book":e[8]==="thread"?"thread-needle":lower.includes("cat-cow")?"cat-cow":null;
+ $("placeholder").style.display="grid";
+ $("visualLabel").textContent=gifKey?"ANIMIERTE ÜBUNGSSEQUENZ":"ANATOMISCHER BEWEGUNGSFOKUS";
+ $("visualFoot").textContent=gifKey?"Bewegung in mehreren Phasen":"Muskel-Fokus · sanft bewegen";
+ $("sceneCaption").textContent=e[4]+" · ruhig und kontrolliert";
+ if(gifKey){
+  $("placeholder").style.display="none";let img=document.createElement("img");img.src="assets/"+gifKey+".gif";img.alt=e[0]+" – animierte Übungssequenz";visual.insertBefore(img,$("visualLabel"));
+ }
+ try{localStorage.setItem("sbm-last",JSON.stringify({mode,idx}))}catch(e){}
+}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;idx=0;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));render()});
+$("prev").onclick=()=>{if(idx>0){idx--;render()}};
+$("next").onclick=()=>{if(idx<data[mode].items.length-1){idx++;render()}else{
+ $("complete").style.display="block";$("next").style.display="none";$("bar").style.width="100%";
+ try{let log=JSON.parse(localStorage.getItem("sbm-completed")||"{}");log[new Date().toISOString().slice(0,10)]=(log[new Date().toISOString().slice(0,10)]||[]).concat(mode);localStorage.setItem("sbm-completed",JSON.stringify(log))}catch(e){}
+}};
+$("restart").onclick=()=>{idx=0;render()};
+try{let saved=JSON.parse(localStorage.getItem("sbm-last")||"null");if(saved&&data[saved.mode]){mode=saved.mode;idx=Math.min(saved.idx,data[mode].items.length-1);document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.mode===mode))}}catch(e){}
+render();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>
